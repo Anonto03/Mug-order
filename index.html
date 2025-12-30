@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mug Order Page</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .mug-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+        .mug-gallery img {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        input, select, button {
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            margin-top: 15px;
+            background-color: #28a745;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Mug Collection - Place Your Order</h1>
+
+    <div class="mug-gallery">
+        <img src="https://uploads.onecompiler.io/4495gn74e/4495gk3t6/1000026701.jpg" alt="Mug 1">
+        <img src="https://uploads.onecompiler.io/4495gn74e/4495gk3t6/1000026779.jpg" alt="Mug 2">
+        <img src="https://uploads.onecompiler.io/4495gn74e/4495gk3t6/1000025249.jpg" alt="Mug 3">
+    </div>
+
+    <h2>Order Form</h2>
+
+    <form id="orderForm">
+        <label>Name</label>
+        <input type="text" id="name" required>
+
+        <label>Email</label>
+        <input type="email" id="email" required>
+
+        <label>Select Mug</label>
+        <select id="mugType" required>
+            <option value="">Choose a mug</option>
+            <option value="Mug 1">Mug 1</option>
+            <option value="Mug 2">Mug 2</option>
+            <option value="Mug 3">Mug 3</option>
+        </select>
+
+        <label>Quantity</label>
+        <input type="number" id="quantity" min="1" required>
+
+        <button type="submit">Place Order</button>
+    </form>
+
+</div>
+
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+
+<script>
+(function(){
+    emailjs.init("ToW6XCJK0FfOem7Ga"); // Public Key
+})();
+
+document.getElementById('orderForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const params = {
+        name: document.getElementById('name').value,
+        email: document.getElementById('email').value,
+        mug: document.getElementById('mugType').value,
+        quantity: document.getElementById('quantity').value
+    };
+
+    emailjs.send(
+        "service_e24u46f",
+        "template_nk9mkng",
+        params
+    ).then(function() {
+        alert("Order Successful! Email sent to your Gmail 📧");
+    }, function(error) {
+        alert("Failed to send email ❌");
+        console.log(error);
+    });
+
+    e.target.reset();
+});
+</script>
+
+</body>
+</html>
